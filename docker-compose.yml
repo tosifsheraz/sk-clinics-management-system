@@ -1,0 +1,17 @@
+services:
+  sk-clinics:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sk-clinics-management-system:local
+    container_name: sk-clinics
+    restart: unless-stopped
+    ports:
+      - "3003:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+    init: true
+    security_opt:
+      - no-new-privileges:true

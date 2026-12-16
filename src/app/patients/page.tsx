@@ -31,6 +31,7 @@ export default function PatientsPage() {
   useEffect(() => {
     try {
       const saved = localStorage.getItem("sk-clinics-patients");
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Load persisted browser data once.
       if (saved) setPatients(JSON.parse(saved));
     } catch {
       setPatients([]);
