@@ -25,6 +25,11 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV HOSTNAME=0.0.0.0
 ENV PORT=3000
 
+# Remove npm and npx; retain Node.js runtime
+RUN rm -rf /usr/local/lib/node_modules/npm \
+    /usr/local/bin/npm \
+    /usr/local/bin/npx
+
 RUN addgroup -S -g 1001 nodejs && \
     adduser -S -u 1001 nextjs
 
