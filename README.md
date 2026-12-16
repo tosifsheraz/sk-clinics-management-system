@@ -172,6 +172,21 @@ The workflow:
 4. Builds and publishes the Docker image.
 5. Uses GitHub Actions cache for Docker build layers.
 
+### Container Security Scanning
+
+After the Docker image is published, a dedicated security job runs
+Trivy against the published GHCR image.
+
+The security scan:
+
+1. Scans operating system packages and application libraries.
+2. Checks for CRITICAL and HIGH severity vulnerabilities.
+3. Ignores vulnerabilities without available fixes.
+4. Fails the workflow if qualifying vulnerabilities are detected.
+
+The security job runs on pushes to `main` after successful Docker publishing.
+It uses read-only package permissions to access the published image.
+
 ### Published Image Tags
 
 - `latest`
@@ -220,7 +235,7 @@ The following have been successfully verified:
 - Patients endpoint returning HTTP 200.
 - Local Docker Compose container health check.
 
-Latest successful CI/CD run: `49840175493`.
+Latest successful CI/CD run: `49887489670`.
 
 ## Repository
 
@@ -233,7 +248,6 @@ https://github.com/users/tosifsheraz/packages/container/package/sk-clinics-manag
 ## Future Improvements
 
 - Automated application tests.
-- Container vulnerability scanning with Trivy.
 - Dependency updates with Dependabot.
 - CodeQL security analysis.
 - Software Bill of Materials (SBOM).
